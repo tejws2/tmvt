@@ -92,7 +92,16 @@
   </div>
 </section>
 <style>
-   
+   /* Increase vertical spacing on mobile */
+@media (max-width: 576px) {
+  .blower-grid-section2 .row.g-4 {
+            margin-top: 5rem;
+  }
+
+  .blower-grid-section2 .col-6 {
+    margin-bottom: 1rem; /* extra spacing if row-gap doesn’t work */
+  }
+}
 </style>
 <!-- CARDS -->
 <section class="blower-grid-section2">

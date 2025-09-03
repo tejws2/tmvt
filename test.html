@@ -1,201 +1,682 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How it Works</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f8f9fa;
-            padding: 50px 20px;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #333;
-            text-align: left;
-            margin-bottom: 60px;
-        }
-        
-        .steps-container {
-            position: relative;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-        
-        .step {
-            flex: 1;
-            min-width: 200px;
-            text-align: center;
-            position: relative;
-            z-index: 2;
-        }
-        
-        .step-icon {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 20px;
-            background-color: #fff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            position: relative;
-            z-index: 3;
-        }
-        
-        .step-icon img {
-            width: 40px;
-            height: 40px;
-            object-fit: contain;
-        }
-        
-        .step-number {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #333;
-            margin-bottom: 15px;
-        }
-        
-        .step-description {
-            color: #666;
-            font-size: 1rem;
-            line-height: 1.5;
-            max-width: 250px;
-            margin: 0 auto;
-        }
-        
-        .progress-line {
-            position: absolute;
-            top: 40px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background-color: #e9ecef;
-            z-index: 1;
-        }
-        
-        .progress-line::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, #e74c3c 0%, #e74c3c 25%, #e74c3c 50%, #e74c3c 75%, #e74c3c 100%);
-        }
-        
-        .progress-dots {
-            position: absolute;
-            top: 31px;
-            left: 0;
-            right: 0;
-            display: flex;
-            justify-content: space-between;
-            z-index: 2;
-        }
-        
-        .progress-dot {
-            width: 18px;
-            height: 18px;
-            background-color: #e74c3c;
-            border-radius: 50%;
-            border: 3px solid #fff;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-        
-        @media (max-width: 768px) {
-            .steps-container {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .step {
-                margin-bottom: 40px;
-            }
-            
-            .progress-line,
-            .progress-dots {
-                display: none;
-            }
-            
-            .section-title {
-                text-align: center;
-                font-size: 2rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - ThermoEdge Corp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@600&family=Work+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Work Sans', sans-serif;
+      color: #00233B;
+    }
+
+    /* Vision and Mission Section */
+    .vision-mission-section {
+      width: 100%;
+      height: 650px;
+      background: url('assets/godown.jpg') no-repeat top center;
+      background-size: cover;
+      position: relative;
+    }
+
+    .vision-mission-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right, rgba(0,0,0,0.4) 30%, rgba(0,0,0,0) 70%);
+      z-index: 1;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 450px;
+      margin-left: 60px;
+      margin-right: auto;
+      color: #fff;
+      padding: 50px 0;
+    }
+
+    .thermoedge-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .thermoedge-breadcrumb-break {
+      display: none;
+    }
+
+    .thermoedge-breadcrumb-text a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .thermoedge-breadcrumb-text a:hover {
+      text-decoration: underline;
+    }
+
+    .thermoedge-breadcrumb-text.thermoedge-inactive {
+      color: #fff;
+      opacity: 0.6;
+    }
+
+    .thermoedge-breadcrumb-icon.thermoedge-inactive {
+      opacity: 0.6;
+      color: #fff;
+    }
+
+    .thermoedge-breadcrumb-icon {
+      width: 8px;
+      height: 8px;
+      transform: rotate(-90deg);
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .thermoedge-breadcrumb-text {
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 1;
+      color: #fff;
+      margin: 0;
+    }
+
+    .thermoedge-breadcrumb-text.thermoedge-current {
+      font-weight: 400;
+    }
+
+    .vision-block {
+      margin-bottom: 50px;
+      padding-top: 30px;
+    }
+
+    .vision-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .vision-icon {
+      width: 48px;
+      height: 48px;
+    }
+
+    .vision-title {
+      font-family: 'Fahkwang', sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .vision-text {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      margin: 0;
+      font-weight: 400;
+      padding-right: 10px;
+    }
+
+    .mission-block {
+      margin-bottom: 50px;
+    }
+
+    .mission-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .mission-icon {
+      width: 48px;
+      height: 48px;
+    }
+
+    .mission-title {
+      font-family: 'Fahkwang', sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .mission-text {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      margin: 0;
+      font-weight: 400;
+      padding-right: 10px;
+    }
+
+    .vision-divider {
+      border: none;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.4);
+      margin: 35px 0;
+    }
+
+    /* About ThermoEdge Section */
+    .thermoedge-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #fafafa;
+      flex-wrap: wrap;
+      gap: 4rem;
+    }
+
+    .thermoedge-content {
+      flex: 1;
+      max-width: 50%;
+      padding: 0 60px;
+    }
+
+    .thermoedge-heading {
+      font-family: 'Fahkwang', sans-serif;
+      font-weight: 600;
+      font-size: 30px;
+      color: #00233B;
+      text-transform: capitalize;
+      margin-bottom: 2rem;
+    }
+
+    .thermoedge-description {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #00233B;
+      margin-bottom: 3rem;
+    }
+
+    .thermoedge-image {
+      flex: 1;
+      max-width: 50%;
+      text-align: right;
+      padding: 0;
+      margin: 0;
+    }
+
+    .thermoedge-image img {
+      width: 57.6rem;
+      height: auto;
+    }
+
+    .thermoedge-metrics-wrapper {
+      display: block;
+    }
+
+    .mobile-only-metrics {
+      display: none;
+    }
+
+    /* Team Insight Section */
+    .team-insight-section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Fahkwang', sans-serif;
+      font-weight: 600;
+      font-size: 36px;
+      color: #00233B;
+      margin-bottom: 40px;
+    }
+
+    .cards-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background-color: #00233B;
+      color: #fff;
+      padding: 30px 20px;
+      flex: 1 1 250px;
+      max-width: 300px;
+      border-radius: 0px;
+      text-align: center;
+    }
+
+    .card h3 {
+      font-family: 'Fahkwang', sans-serif;
+      font-weight: 600;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Subscribe Email Section */
+    .subscribe-email-section {
+      width: 100%;
+      padding-left: 60px;
+      padding-right: 0;
+      box-sizing: border-box;
+      background-color: #fff;
+    }
+
+    .subscribe-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .subscribe-left h3 {
+      font-family: 'Fahkwang', sans-serif;
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 100%;
+      text-transform: capitalize;
+      margin-bottom: 2rem;
+      color: #00233B;
+    }
+
+    .email-box {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 900px;
+      height: 60px;
+      border: 1px solid #00233B;
+      padding-left: 24px;
+      padding-right: 0;
+      background-color: #fff;
+      box-sizing: border-box;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .email-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 18px;
+      padding-right: 60px;
+    }
+
+    .email-box button {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      height: 100%;
+      width: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .email-box button img {
+      width: 30px;
+      height: 30px;
+    }
+
+    .full-width-divider, .full-width-hr {
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      border: none;
+      border-top: 1px solid #00233B;
+      margin: 0;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 1200px) {
+      .thermoedge-content {
+        max-width: 50%;
+        padding: 0 15px;
+      }
+      .thermoedge-heading {
+        font-size: 24px;
+        margin-left: 20px;
+      }
+      .thermoedge-description {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #00233B;
+        margin-left: 20px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .content-wrapper {
+        max-width: 70%;
+        margin-left: 40px;
+        padding: 0;
+      }
+      .vision-icon, .mission-icon {
+        width: 40px;
+        height: 40px;
+      }
+      .vision-title, .mission-title {
+        font-size: 24px;
+      }
+      .vision-text, .mission-text {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .thermoedge-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+      }
+      .thermoedge-content {
+        max-width: 100%;
+        padding: 0;
+      }
+      .thermoedge-image {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 20px;
+        text-align: center;
+      }
+      .thermoedge-image img {
+        max-width: 450px;
+      }
+      .thermoedge-heading {
+        font-size: 28px;
+      }
+      .thermoedge-description {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .cards-container {
+        gap: 25px;
+      }
+      .card {
+        max-width: 45%;
+      }
+      .subscribe-flex {
+        gap: 2rem;
+      }
+      .subscribe-left h3 {
+        font-size: 22px;
+      }
+      .email-box {
+        height: 55px;
+      }
+      .email-box input {
+        font-size: 15px;
+      }
+      .email-box button img {
+        width: 22px;
+        height: 22px;
+      }
+      .subscribe-right img {
+        max-width: 400px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .vision-mission-section {
+        height: auto;
+        padding: 60px 20px;
+      }
+      .vision-mission-section::before {
+        background: linear-gradient(to right, rgba(0,0,0,0.6) 20%, rgba(0,0,0,0) 80%);
+      }
+      .content-wrapper {
+        max-width: 100%;
+        margin-left: 0;
+      }
+      .vision-header, .mission-header {
+        gap: 4px;
+      }
+      .vision-icon, .mission-icon {
+        width: 36px;
+        height: 36px;
+      }
+      .vision-title, .mission-title {
+        font-size: 22px;
+      }
+      .vision-text, .mission-text {
+        font-size: 13px;
+        line-height: 1.4;
+        padding-right: 40px;
+        text-align: left;
+      }
+      .vision-divider {
+        margin: 25px 0;
+      }
+      .thermoedge-section {
+        padding: 2rem 1rem;
+      }
+      .thermoedge-heading {
+        font-size: 22px;
+        margin-left: 20px;
+      }
+      .thermoedge-description {
+        font-size: 14px;
+        font-family: 'Work Sans', sans-serif;
+        line-height: 1.4;
+        margin-left: 20px;
+      }
+      .thermoedge-image img {
+        width: 100%;
+        max-width: 100%;
+      }
+      .team-insight-section {
+        padding: 20px 20px;
+        background-color: #f9f9f9;
+      }
+      .cards-container {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .card {
+        max-width: 100%;
+        padding: 10px 10px;
+        flex: 1 1 150px;
+      }
+      .section-title {
+        font-family: 'Fahkwang', sans-serif;
+        font-weight: 600;
+        font-size: 24px;
+        color: #00233B;
+        margin-bottom: 40px;
+      }
+      .card h3 {
+        font-family: 'Fahkwang', sans-serif;
+        font-weight: 600;
+        font-size: 18px;
+        margin-bottom: 15px;
+      }
+      .subscribe-email-section {
+        padding: 2rem 1rem;
+      }
+      .subscribe-flex {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+      }
+      .subscribe-left, .subscribe-right {
+        width: 100%;
+      }
+      .subscribe-left h3 {
+        width: 23.3rem;
+        height: 2.1rem;
+        font-size: 20px;
+        margin: 0 0 1rem;
+      }
+      .email-box {
+        width: 35.9rem;
+        height: 50px;
+        padding: 1rem 1.2rem;
+        padding-left: 12px;
+      }
+      .email-box input {
+        font-size: 14px;
+        padding-right: 50px;
+      }
+      .email-box button {
+        width: 40px;
+      }
+      .email-box button img {
+        width: 20px;
+        height: 20px;
+      }
+      .subscribe-right img {
+        width: 39rem;
+        height: 23.9rem;
+        object-fit: contain;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .thermoedge-heading {
+        font-size: 22px;
+        margin-left: 20px;
+      }
+      .thermoedge-description {
+        font-size: 14px;
+        line-height: 1.4;
+        margin-left: 20px;
+      }
+      .thermoedge-image img {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .vision-icon, .mission-icon {
+        width: 28px;
+        height: 28px;
+      }
+      .vision-title, .mission-title {
+        font-size: 20px;
+      }
+      .vision-text, .mission-text {
+        font-size: 12px;
+        line-height: 1.3;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h2 class="section-title">How it Works?</h2>
-        
-        <div class="steps-container">
-            <div class="progress-line"></div>
-            <div class="progress-dots">
-                <div class="progress-dot"></div>
-                <div class="progress-dot"></div>
-                <div class="progress-dot"></div>
-                <div class="progress-dot"></div>
-            </div>
-            
-            <div class="step">
-                <div class="step-icon">
-                    <img src="assets/calender-image.png" alt="Step 1 Icon">
-                </div>
-                <div class="step-number">Step 1</div>
-                <div class="step-description">
-                    Submit the details of your Requirements
-                </div>
-            </div>
-            
-            <div class="step">
-                <div class="step-icon">
-                    <img src="assets/calender-image.png" alt="Step 2 Icon">
-                </div>
-                <div class="step-number">Step 2</div>
-                <div class="step-description">
-                    Our team will Analyze the specifications
-                </div>
-            </div>
-            
-            <div class="step">
-                <div class="step-icon">
-                    <img src="assets/calender-image.png" alt="Step 3 Icon">
-                </div>
-                <div class="step-number">Step 3</div>
-                <div class="step-description">
-                    We will contact you to get additional info if needed
-                </div>
-            </div>
-            
-            <div class="step">
-                <div class="step-icon">
-                    <img src="assets/calender-image.png" alt="Step 4 Icon">
-                </div>
-                <div class="step-number">Step 4</div>
-                <div class="step-description">
-                    Book preferred service time
-                </div>
-            </div>
+  <section class="vision-mission-section">
+    <div class="content-wrapper">
+      <div class="thermoedge-breadcrumb">
+        <img src="assets/polygon-white.svg" alt="Breadcrumb arrow" class="thermoedge-breadcrumb-icon thermoedge-inactive" />
+        <p class="thermoedge-breadcrumb-text thermoedge-current thermoedge-inactive">
+          <a href="index.html">Home</a>
+        </p>
+        <div class="thermoedge-breadcrumb-break"></div>
+        <img src="assets/polygon-white.svg" alt="Breadcrumb arrow" class="thermoedge-breadcrumb-icon" />
+        <p class="thermoedge-breadcrumb-text thermoedge-current">
+          <a href="about-us.html">About Us</a>
+        </p>
+      </div>
+      <div class="vision-block">
+        <div class="vision-header">
+          <img src="assets/eye.png" alt="Vision Icon" class="vision-icon">
+          <h2 class="vision-title">Vision</h2>
         </div>
+        <p class="vision-text">
+          We aim to provide innovative Heating, Cooling & Effluent treatment solutions that reduce operating cost & increase profitability by optimizing energy and water usage for a sustainable future.
+        </p>
+      </div>
+      <hr class="vision-divider">
+      <div class="mission-block">
+        <div class="mission-header">
+          <img src="assets/target.png" alt="Mission Icon" class="mission-icon">
+          <h2 class="mission-title">Mission</h2>
+        </div>
+        <p class="mission-text">
+          To inspire and empower organizations through Energy and Water Efficient technologies.
+        </p>
+      </div>
     </div>
+  </section>
+
+  <section class="thermoedge-section">
+    <div class="thermoedge-content">
+      <h2 class="thermoedge-heading">About ThermoEdge Corp.</h2>
+      <p class="thermoedge-description">
+        ThermoEdge Corp is a leading manufacturer for Innovative Heating, Cooling and Effluent/Chemical recovery solutions in India. ThermoEdge continues to innovate & strives to save operational cost for its customers. It also endeavours to create a cleaner environment across the globe through its products and services.
+      </p>
+      <div class="thermoedge-metrics-wrapper">
+        <div class="full-width-border"></div>
+      </div>
+    </div>
+    <div class="thermoedge-image">
+      <img src="assets/new-engineer.jpg" alt="Engineer" />
+    </div>
+    <div class="thermoedge-metrics-wrapper mobile-only-metrics"></div>
+  </section>
+
+  <hr class="full-width-divider">
+
+  <section class="team-insight-section">
+    <div class="container">
+      <h2 class="section-title">Who We Are</h2>
+      <div class="cards-container">
+        <div class="card">
+          <h3>Professional Workers</h3>
+          <p>Our dedicated workmanship, structured approach & unmatched commitment sets us apart from the rest.</p>
+        </div>
+        <div class="card">
+          <h3>Effective Team Work</h3>
+          <p>Our team works in close coordination to give clients a seamless and hassle-free experience.</p>
+        </div>
+        <div class="card">
+          <h3>Quality Assurance</h3>
+          <p>We pay close attention at every stage of production to ensure quality standards are met at all times.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="full-width-hr">
+
+  <section class="subscribe-email-section">
+    <div class="subscribe-flex">
+      <div class="subscribe-left">
+        <h3>Sign Up For Our Newsletter</h3>
+        <div class="email-box">
+          <input type="email" placeholder="Enter email" />
+          <button type="submit">
+            <img src="assets/mail.svg" alt="Send" />
+          </button>
+        </div>
+      </div>
+      <div class="subscribe-right">
+        <img src="assets/Map.svg" alt="Newsletter Image" />
+      </div>
+    </div>
+  </section>
 </body>
 </html>

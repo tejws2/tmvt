@@ -1,3 +1,67 @@
+ 
+/* Smooth transitions for all reusable effects */
+.animate {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Button hover grow/shrink */
+.btn-animate {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-animate:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Glow effect on hover */
+.hover-glow {
+  transition: box-shadow 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 12px rgba(0, 150, 255, 0.6);
+}
+
+/* Slight scale on hover */
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* Rotate animation on hover */
+.hover-rotate {
+  transition: transform 0.3s ease;
+}
+
+.hover-rotate:hover {
+  transform: rotate(3deg);
+}
+
+/* Fade in on hover (useful for icons, links, cards) */
+.hover-fade {
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.hover-fade:hover {
+  opacity: 1;
+}
+
+/* Pulse animation for CTA buttons */
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
  /* Requirement bar */
     .requirement-bar {
       background-color: #FAFAFA;
@@ -1042,116 +1106,7 @@ text-decoration: none;
   transform: scale(1.15) translateX(4px);
 }
 /* 📱 Testimonial Responsive */
-@media (max-width: 768px) {
-  .testimonial-section {
-    flex-direction: column;
-    padding: 20px 15px;
-  }
-.arrow-icon2 {
-    width: 24px;
-    height: 24px;
-}
-  /* Hide left image on small screens */
-  .testimonial-left {
-    display: none;
-  }
 
-  .testimonial-right {
-    padding: 20px 10px;
-  }
-
-  .testimonial-heading {
-    font-size: 22px;
-    margin-bottom: 20px;
-    position: relative;
-    padding-left: 12px;
-  }
-
-  /* Red vertical line like screenshot */
-  .testimonial-heading::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 3px;
-    bottom: 3px;
-    width: 4px;
-    height: 500px;
-    background: #DA2E2E;
-  }
-
-  .testimonial-carousel-wrapper {
-    max-width: 100%;
-    overflow: hidden;
-  }
-
-  .testimonial-carousel {
-    gap: 15px;
-  }
-
-  .testimonial-card {
-    width: 90%;  /* smaller width for mobile */
-    height: auto;
-    padding: 15px;
-    font-size: 14px;
-            margin-left: 20px;
-  }
-
-  .testimonial-text {
-    font-size: 14px;
-    line-height: 1.4;
-  }
-
-  .card-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    margin-top: 20px;
-  }
-
-  .card-logo {
-    width: 100px;
-    height: auto;
-  }
-
-  .card-ratings {
-    width: 110px;
-    height: auto;
-  }
-
-  .carousel-arrows {
-    justify-content: flex-end;
-    margin-top: 15px;
-    gap: 15px;
-  }
-
-  .carousel-arrow {
-    width: 24px;
-    height: 24px;
-  }
-.video-box {
-  background: #fff; /* placeholder background */
-  height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-
-  margin: 20px 0; /* 40px space on top and bottom */
-}
-.custom-card {
-    width: 360px;
-    height: 434px;
-    border: 1px solid #ddd;
-    /* border-radius: 12px; */
-    background: #fff;
-    text-align: center;
-    padding: 1rem;
-    flex-shrink: 0;
-    overflow: hidden;
-    box-sizing: border-box;
-}
-
-}
 /* Mobile styles */
 @media (max-width: 768px) {
   .services-header {
@@ -1712,29 +1667,18 @@ margin-top: 64px !important;
   animation: growLine 1s ease forwards;
   animation-delay: 1s;
 }
-
 .right-content {
   display: flex;
   justify-content: center;
   align-items: center;
-}
-
-.network-section .row {
   position: relative;
 }
 
-.network-section .row::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 40%;              /* exact middle between left and right columns */
-  transform: translateX(-50%);
-  width: 2px;
-  background: #DA2E2E;
+.map-wrapper {
+  position: relative;
+  width: fit-content;
 }
 
-/* Map image zoom-in */
 .network-map {
   width: 562px;
   height: 619px;
@@ -1746,6 +1690,36 @@ margin-top: 64px !important;
   animation: zoomIn 1s ease forwards;
   animation-delay: 1.2s;
 }
+
+/* Glowing dots */
+.location-dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #DA2E2E;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #DA2E2E, 0 0 20px #DA2E2E, 0 0 30px #DA2E2E;
+  animation: pulse 1s infinite;
+}
+
+/* Adjust positions based on your map image */
+.maharashtra {
+  top: 55%;    /* tweak as needed */
+  left: 40%;   /* tweak as needed */
+}
+
+.madhyapradesh {
+  top: 40%;    /* tweak as needed */
+  left: 50%;   /* tweak as needed */
+}
+
+/* Optional: pulsing effect */
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.7; }
+}
+
 /* ===== Animations ===== */
 @keyframes fadeUp {
   to {
@@ -2909,7 +2883,7 @@ hr {
   }
 
   .prod-breadcrumb a {
-    font-size: 0.8rem;
+    font-size: 10px;
   }
 
   .prod-breadcrumb-icon {
@@ -2951,11 +2925,11 @@ hr {
 
   .prod-cta-section {
     background-color: #DA2E2E;
-    height: 300px;
+    height: 210px;
     width: 100%;
     position: relative;
     z-index: 1;
-    padding-bottom: 120px;
+    padding-bottom: 0px;
   }
 
   .prod-custom-card {
@@ -4687,11 +4661,11 @@ html {
   }
 
   .connect-img {
-    width: 164px !important;
+    width: 134px !important;
     height: 240px !important;
     margin-left: 10px !important;
     object-fit: contain !important;
-    margin-top: -58px;
+    margin-top: -38px;
   }
 }
 /* --- Card Section --- */
@@ -4775,9 +4749,18 @@ html {
         padding: 8px;        /* smaller padding */
         gap: 5px;      
          font-family: 'Manrope', sans-serif;      /* tighter spacing between elements */
-        height: auto;        /* adjust height automatically */
-    }
-
+        height: 200px !important;        /* adjust height automatically */
+    }.blower-grid-section {
+    position: relative;
+    z-index: 2;
+     margin-top: 0px !important; 
+    padding-bottom: 50px;
+}
+.blower-date {
+    font-size: 12px !important;
+    color: gray;
+    margin: 0;
+}
     .blower-card-img {
         height: 160px;       /* smaller image height */
     }
@@ -4803,7 +4786,7 @@ html {
 }
     .prod-highlight-section {
   background-color: #DA2E2E;
-  height: 150px;
+  height: 250px;
   width: 100%;
   position: relative;
   z-index: 1;
@@ -4826,7 +4809,17 @@ html {
   line-height: 100%;
   margin: 0;
 }
-
+/* Mobile screens */
+@media (max-width: 576px) {
+    .prod-highlight-section h1 {
+        font-size: 20px;
+    }
+    .blower-view-more span {
+    border-bottom: 2px solid #DA2E2E;
+    padding-bottom: 4px;
+    font-size: 12px;
+}
+}
 /* Adjust font size and spacing on tablets */
 @media (max-width: 992px) {
     .rb-desc-list {
@@ -4834,6 +4827,14 @@ html {
         padding-left: 15px;
         max-width: 600px;  /* optional: restrict width on tablets */
     }
+    .prod-highlight-section {
+    background-color: #DA2E2E;
+    height: 50px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    padding-bottom: 0px;
+}
 }
 
 /* Adjust for mobile screens */
@@ -4945,6 +4946,51 @@ html {
     width: 600px;
     line-height: 1.8;
     padding-bottom: 50px;
+}
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .blower-card-img2 {
+    max-height: 250px;
+  }
+  .rb-desc-list2 {
+    width: 100%;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .blower-card-img2 {
+    max-height: 200px;
+  }
+}
+/* Medium screens (tablet) */
+@media (max-width: 992px) {
+  .blower-card2 {
+            height: auto !important;
+  }
+  .blower-card-img2 {
+    max-height: 250px;
+  }
+  .rb-desc-list2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    color: #333333;
+    padding-left: 20px;
+    font-weight: 400;
+    width: auto;
+    line-height: 1.8;
+    padding-bottom: 50px;
+}
+}
+
+/* Small screens (mobile) */
+@media (max-width: 576px) {
+  .blower-card2 {
+  
+  }
+  .blower-card-img2 {
+    max-height: 200px;
+  }
 }
 /* Quote Section */
 .quote-section {
@@ -5131,7 +5177,45 @@ html {
   margin-top: 20px;     /* pushes text down so it feels under the icon/dot */
   padding-left: 10px;   /* small left padding for balance */
 }
+/* Responsive for tablets and smaller devices */
+@media (max-width: 992px) {
+  .steps-wrapper {
+    justify-content: space-around;
+  }
+  .step {
+    flex: 1 1 45%; /* two per row */
+    min-width: 180px;
+  }
+}
 
+/* Responsive for mobile */
+@media (max-width: 576px) {
+  .steps-wrapper {
+    flex-direction: column; /* stack vertically */
+    padding-top: 60px;
+  }
+  .steps-wrapper::before {
+    top: 0;
+    left: 36px; /* offset from left */
+    width: 2px;
+    height: 100%;
+  }
+  .step {
+    flex: 1 1 100%;
+    margin-bottom: 60px;
+    text-align: left;
+    padding-left: 50px; /* space for vertical line */
+  }
+  .step::before {
+    top: 0;
+    left: 30px;
+    transform: translateX(0);
+  }
+  .step-icon {
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+}
 
 /* Responsive */
 
@@ -5188,6 +5272,14 @@ html {
   border: 1px solid #333333;
   
   box-sizing: border-box;
+}
+.contact-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: url('assets/chevron-down.png') no-repeat right 15px center;
+  background-size: 12px 12px;
+  padding-right: 40px; /* extra space for arrow */
 }
 
 .contact-submit {
@@ -5445,7 +5537,274 @@ html {
   margin: 0 20px;
   flex-shrink: 0;
 }
+/* Media Queries for Responsive Design */
 
+/* Tablet and smaller desktop screens */
+@media (max-width: 1200px) {
+  .gateway-section .container {
+    width: 100%;
+    padding: 0 20px;
+  }
+  
+  .gateway-image img {
+    width: 450px;
+  }
+  
+  .office-card {
+    width: 100%;
+    max-width: 520px;
+  }
+}
+
+/* Tablet landscape */
+@media (max-width: 1024px) {
+  .gateway-section {
+    height: auto;
+    min-height: 400px;
+    margin: 40px auto;
+  }
+  
+  .gateway-section .container {
+    padding: 20px;
+  }
+  
+  .gateway-image img {
+    width: 400px;
+    height: 400px;
+  }
+  
+  .gateway-content {
+    padding-right: 20px;
+    font-size: 16px;
+  }
+  
+  .office-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  
+  .office-card {
+    height: auto;
+    min-height: 280px;
+  }
+}
+
+/* Tablet portrait */
+@media (max-width: 768px) {
+  .gateway-section {
+    height: auto;
+    padding: 30px 0;
+  }
+  
+  .gateway-section .container {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+  }
+  
+  .gateway-image {
+    position: relative;
+    height: 250px;
+    width: 100%;
+    order: -1;
+    margin-bottom: 20px;
+  }
+  
+  .gateway-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+  }
+  
+  .gateway-content {
+    padding-right: 0;
+    order: 1;
+  }
+  
+  .other-offices {
+    padding: 40px 0;
+  }
+  
+  .other-offices h3 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  
+  .office-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  
+  .office-card {
+    flex-direction: column;
+    height: auto;
+    padding: 20px;
+    text-align: center;
+  }
+  
+  .office-icon {
+    align-self: center;
+    margin-bottom: 15px;
+  }
+  
+  .office-divider {
+    display: none;
+  }
+  
+  .office-details {
+    text-align: left;
+    margin-bottom: 0;
+  }
+  
+  .office-details h4 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+}
+
+/* Mobile landscape */
+@media (max-width: 640px) {
+  .gateway-section {
+    margin: 20px auto;
+    padding: 20px 0;
+  }
+  
+  .gateway-content h3 {
+    font-size: 16px;
+  }
+  
+  .gateway-content h4 {
+    font-size: 14px;
+  }
+  
+  .gateway-content {
+    font-size: 14px;
+  }
+  
+  .other-offices h3 {
+    font-size: 24px;
+  }
+  
+  .office-details h4 {
+    font-size: 20px;
+  }
+  
+  .office-line {
+    font-size: 16px;
+  }
+}
+
+/* Mobile portrait */
+@media (max-width: 480px) {
+  .gateway-section .container {
+    padding: 15px;
+  }
+  
+  .gateway-image {
+    height: 200px;
+    margin-bottom: 15px;
+  }
+  
+  .gateway-image img {
+    height: 200px;
+  }
+  
+  .gateway-content {
+    font-size: 14px;
+  }
+  
+  .gateway-content h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  
+  .gateway-content h4 {
+    font-size: 14px;
+    margin: 15px 0 8px;
+  }
+  
+  .gateway-content p {
+    gap: 8px;
+    margin: 4px 0;
+  }
+  
+  .intl-enquiry {
+    /* padding: 15px; */
+    margin: 15px 0;
+  }
+  
+  .other-offices {
+    padding: 30px 0;
+  }
+  
+  .other-offices .container {
+    padding: 0 15px;
+  }
+  
+  .other-offices h3 {
+    font-size: 22px;
+    margin-bottom: 25px;
+  }
+  
+  .office-card {
+    padding: 15px;
+  }
+  
+  .office-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 12px;
+  }
+  
+  .office-details h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+  
+  .office-line {
+    font-size: 14px;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  
+  .office-icon-sm {
+    width: 10px;
+    height: 10px;
+    margin-top: 3px;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 320px) {
+  .gateway-section .container {
+    padding: 10px;
+  }
+  
+  .gateway-content {
+    font-size: 13px;
+  }
+  
+  .gateway-content h3 {
+    font-size: 15px;
+  }
+  
+  .other-offices h3 {
+    font-size: 20px;
+  }
+  
+  .office-card {
+    padding: 12px;
+  }
+  
+  .office-details h4 {
+    font-size: 16px;
+  }
+  
+  .office-line {
+    font-size: 13px;
+  }
+}
 
 .semiconductor-section {
     padding: 60px 0;
@@ -5491,3 +5850,111 @@ html {
     color: #555;
     margin-bottom: 25px;
   }
+     @media (max-width: 768px) {
+            .container {
+                padding: 0 10px; /* Reduce padding for smaller screens */
+            }
+
+            .row {
+                /* Stack columns vertically */
+            }
+
+            .col-lg-12 {
+                padding: 10px; /* Adjust padding for content */
+            }
+
+            .rb-floating-product {
+                max-width: 250px; /* Reduce image size for tablets */
+                margin: 15px auto;
+            }
+.rb-cta-title2
+ {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 100%;
+    text-transform: capitalize;
+    margin-bottom: 1.5rem;
+    max-width: 800px;
+    word-wrap: break-word;
+}
+.rb-cta-subtitle{
+  font-size: 12px;
+}
+              .rb-floating-product img {
+        width: 260px !important;
+        /* margin-top: 100px; */
+        margin-left: -100px;
+        /* height: 180px !important; */
+        object-fit: contain !important;
+        opacity: 1 !important;
+        right: 0;
+    }
+.rb-desc-list li {
+    margin-bottom: 20px;
+    position: relative;
+    font-size: 14px;
+}.rb-desc-list li ul li {
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: #333333;
+    line-height: 1.6;
+}
+            .semi-heading {
+                font-size: clamp(1.3rem, 3.5vw, 1.8rem); /* Smaller headings */
+            }
+
+            .semi-intro,
+            .semi-text,
+            .semi-subtitle {
+                font-size: clamp(0.85rem, 2.2vw, 0.95rem); /* Smaller text */
+                line-height: 1.5; /* Tighter line spacing */
+            }
+
+            .semi-subtitle {
+                font-size: clamp(0.95rem, 2.8vw, 1.1rem); /* Adjust subtitle size */
+            }
+        }
+
+        /* Responsive adjustments for mobile screens (max-width: 576px) */
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 8px; /* Further reduce padding for mobile */
+            }
+
+            .rb-floating-product {
+                max-width: 200px; /* Smaller image for mobile */
+                margin: 10px auto;
+            }
+
+            .semi-heading {
+                font-size: clamp(1.2rem, 3vw, 1.5rem); /* Even smaller headings */
+            }
+
+            .semi-intro,
+            .semi-text,
+            .semi-subtitle {
+                font-size: clamp(0.8rem, 2vw, 0.9rem);
+                width: 100%; /* Smallest text size */
+                line-height: 1.4;
+            }
+
+            .semi-subtitle {
+                font-size: clamp(0.9rem, 2.5vw, 1rem); /* Smaller subtitle */
+            }
+
+            .semiconductor-section p {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    margin-top: 0px;
+    font-size: 12px;
+    width: 100%;
+    letter-spacing: 0;
+    margin-bottom: 25px;
+    color: #444;
+}
+.semi-intro{
+  margin-top: 180px !important;
+}
+        }

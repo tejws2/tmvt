@@ -123,6 +123,8 @@
 </section>
 
 <style>
+  /* Mobile / Tablet Responsive */
+
 .landscape-section {
   width: 100%;
   height: 650px;
@@ -230,6 +232,57 @@
   max-width: 1000px;
   margin-left: auto;
   margin-right: auto;
+}
+/* Responsive: Tablets */
+@media (max-width: 1024px) {
+  .about-section {
+    padding: 60px 15px;
+  }
+
+  .about-heading {
+    font-size: 28px;
+  }
+
+  .about-text {
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 90%;
+  }
+}
+
+/* Responsive: Mobile */
+@media (max-width: 768px) {
+  .about-section {
+    padding: 50px 10px;
+  }
+
+  .about-heading {
+    font-size: 24px;
+  }
+
+  .about-text {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 100%;
+  }
+}
+
+/* Responsive: Small Mobile */
+@media (max-width: 480px) {
+  .about-section {
+    padding: 40px 10px;
+  }
+
+  .about-heading {
+    font-size: 20px;
+    margin-bottom: 30px;
+  }
+
+  .about-text {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
 }
 </style>
 <section class="features-section">
@@ -339,6 +392,7 @@
 </div>
 
 <style>
+  
 .testimonial-section {
   position: relative;
   background: #DA2E2E;
@@ -428,6 +482,105 @@
 
 
 </style>
+<style>
+  /* Mobile / Tablet */
+@media (max-width: 992px) {
+  .testimonial-content {
+    flex-direction: column !important;
+    
+    justify-content: center !important;
+    margin: 0 auto !important;
+  }
+.testimonial-section {
+    position: relative;
+    background: #DA2E2E;
+    margin-top: 20px;
+    padding: 20px 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: visible;
+}
+
+  .testimonial-text {
+    width: 90% !important;
+    height: auto !important;
+    text-align: center !important;
+    margin-right: 0 !important;
+    margin-bottom: 30px !important;
+  }
+
+  .testimonial-text p {
+    font-size: 18px !important;
+    width: 360px;
+    line-height: 1.5 !important;
+  }
+
+  .testimonial-text h3 {
+    font-size: 20px !important;
+    text-align: left;
+  }
+
+  .testimonial-text span {
+    font-size: 12px !important;
+    text-align: left;
+  }
+
+  .testimonial-image {
+    position: relative !important;
+    left: auto !important;
+    bottom: auto !important;
+    margin: 0 auto !important;
+  }
+
+  .testimonial-image img {
+    width: 250px !important;
+    height: auto !important;
+    margin-bottom: -100px;
+  }
+
+  .testimonial-arrows {
+    margin-top: 100px !important;
+    margin-bottom: 100px !important;
+
+    justify-content: left;
+  }
+
+  .arrow img {
+    width: 28px !important;
+    height: 28px !important;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 576px) {
+  .testimonial-text p {
+    font-size: 16px !important;
+        text-align: left;
+  }
+
+  .testimonial-text h3 {
+    font-size: 18px !important;
+    padding-bottom: 10px;
+    text-align: left;
+  }
+
+  .testimonial-text span {
+    font-size: 11px !important;
+    text-align: left;
+  }
+
+  .testimonial-image img {
+    width: 350px !important;
+  }
+
+  .arrow img {
+    width: 24px !important;
+    height: 24px !important;
+  }
+}
+
+</style>
 <section class="connect-section">
   <div class="container">
     <!-- Left Content -->
@@ -444,7 +597,89 @@
     </div>
   </div>
 </section>
+<style>
+  @media (max-width: 992px) {
+  .landscape-section {
+    height: auto; /* allow section height to adapt */
+    background-position: center top;
+    padding: 80px 20px; /* spacing around content */
+  }
 
+  .content-wrapper {
+    max-width: 100%;
+    margin: 0 auto; /* center content */
+    padding-right: 0;
+  }
+
+  .block-header {
+    gap: 8px;
+  }
+
+  .block-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .block-title {
+    font-size: 24px;
+  }
+
+  .block-text {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .divider {
+    margin: 20px 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .landscape-section {
+    padding: 60px 15px;
+  }
+
+  .block-header {
+    flex-direction: row; /* keep icon + title on same line */
+    gap: 6px;
+  }
+
+  .block-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .block-title {
+    font-size: 20px;
+  }
+
+  .block-text {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .prod-cta-sectionnew{
+        background-color: #DA2E2E;
+    height: 100px !important;
+    width: 100% !important;
+    position: relative !important;
+    z-index: 1 !important;
+    /* padding-bottom: 60px; */
+     margin-top: 0px !important;
+  }
+  .content-block:first-of-type{
+    padding-top: 0px;
+    margin-bottom: 0px;
+  }
+    .features-section
+
+ {
+     padding: 0px; 
+    background: #fff;
+    font-family: 'Manrope', sans-serif;
+}
+}
+
+</style>
 <!-- ========== TMVT FOOTER SECTION - START ========== -->
 <section class="tmvt-footer-section">
  

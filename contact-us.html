@@ -155,7 +155,7 @@
     </div>
   </div>
 
-  <button type="submit" class="contact-submit">Submit</button>
+  <button type="submit" class="contact-submit btn-animate">Submit</button>
 
   <label class="contact-terms">
     <input type="checkbox" required> I accept the Terms & Conditions
@@ -170,7 +170,152 @@
   </div>
 </section>
 <style>
+/* Responsive adjustments */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 10px;
+      }
 
+      .contact-title {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+      }
+
+      .contact-subtitle,
+      .contact-required,
+      .contact-note {
+        font-size: clamp(0.85rem, 2.2vw, 0.95rem);
+      }
+
+      .form-group {
+        flex: 1 1 100%;
+        min-width: 100%;
+      }
+ .contact-section {
+  width: 1126px;
+  max-width: 100%;
+  /* min-height: 909px; */
+  padding: 60px 30px;
+  margin: 0px auto; /* added vertical spacing above and below */
+  border: 1px solid #ccc;
+  background: #fff;
+  box-sizing: border-box;
+  position: relative;
+}
+      .form-row {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .contact-submit {
+        width: 100%;
+        padding: 10px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .contact-section {
+        padding: 20px 0;
+      }
+
+      .contact-title {
+        font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+      }
+
+      .contact-subtitle,
+      .contact-required,
+      .contact-note {
+        font-size: clamp(0.8rem, 2vw, 0.9rem);
+      }
+
+      .form-group label {
+        font-size: clamp(0.85rem, 2vw, 0.95rem);
+      }
+
+      .form-group input,
+      .form-group select {
+        font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+      }
+
+      .contact-submit {
+        font-size: clamp(0.85rem, 2vw, 0.95rem);
+      }
+
+      .contact-terms {
+        font-size: 12px !important;
+      }
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .gateway-content {
+        position: static;
+        max-width: 100%;
+        background-color: transparent;
+        color: #333;
+        padding: 0;
+        margin-top: 100px;
+      }.gateway-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+      .gateway-content h3,
+      .gateway-content h4 {
+        font-size: clamp(1.1rem, 3vw, 1.3rem);
+      }
+
+      .gateway-content p {
+        font-size: clamp(0.85rem, 2vw, 1rem);
+      }
+
+      .office-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .other-offices h3 {
+        font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+      }
+
+      .office-details h4 {
+        font-size: clamp(1rem, 2.5vw, 1.2rem);
+      }
+
+      .office-line {
+        font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .gateway-section {
+        padding: 15px 0;
+      }
+
+      .gateway-content h3,
+      .gateway-content h4 {
+        font-size: clamp(1rem, 2.8vw, 1.2rem);
+      }
+
+      .gateway-content p {
+        font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+      }
+
+      .other-offices {
+        padding: 20px 0;
+      }
+
+      .other-offices h3 {
+        font-size: clamp(1.2rem, 3vw, 1.5rem);
+      }
+
+      .office-details h4 {
+        font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+      }
+
+      .office-line {
+        font-size: clamp(0.75rem, 1.6vw, 0.85rem);
+      }
+    }
 </style>
 
 <!-- Gateway Section -->
@@ -221,19 +366,13 @@
     </div>
   </div>
 </section>
-
-
-<style>
-  
-
-</style>
 <section class="other-offices">
   <div class="container">
     <h3>Other Offices</h3>
     <div class="office-grid">
 
       <!-- Card 1 -->
-      <div class="office-card">
+      <div class="office-card btn-animate">
         <img src="assets/ahmedabad.png" alt="Ahmedabad" class="office-icon">
         <div class="office-divider"></div>
         <div class="office-details">
@@ -263,7 +402,7 @@
       </div>
 
       <!-- Card 2 -->
-      <div class="office-card">
+      <div class="office-card btn-animate">
         <img src="assets/chennai.png" alt="Chennai" class="office-icon">
         <div class="office-divider"></div>
                <div class="office-details">
@@ -292,7 +431,7 @@
       </div>
 
       <!-- Card 3 -->
-      <div class="office-card">
+      <div class="office-card btn-animate">
         <img src="assets/new-delhi.png" alt="New Delhi" class="office-icon">
         <div class="office-divider"></div>
                 <div class="office-details">
@@ -323,7 +462,7 @@
       </div>
 
       <!-- Card 4 -->
-      <div class="office-card">
+      <div class="office-card  btn-animate">
         <img src="assets/hyderabad.png" alt="Hyderabad" class="office-icon">
         <div class="office-divider"></div>
                 <div class="office-details">
@@ -356,9 +495,7 @@ Cell: +91 0 9989229666/7569054466
     </div>
   </div>
 </section>
-<style>
- 
-</style>
+
 
 <!-- ========== TMVT FOOTER SECTION - START ========== -->
 <section class="tmvt-footer-section">

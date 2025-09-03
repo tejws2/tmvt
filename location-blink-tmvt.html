@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        .vertical-divider {
+  border: none;
+  border-left: 2px solid #DA2E2E;
+  height: 0;
+  margin: 0;
+  animation: growLine 1s ease forwards;
+  animation-delay: 1s;
+}
+.right-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.map-wrapper {
+  position: relative;
+  width: fit-content;
+}
+
+.network-map {
+  width: 562px;
+  height: 619px;
+  object-fit: contain;
+  display: block;
+  margin-left: 100px;
+  opacity: 0;
+  transform: scale(0.9);
+  animation: zoomIn 1s ease forwards;
+  animation-delay: 1.2s;
+}
+
+/* Glowing dots */
+.location-dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #DA2E2E;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #DA2E2E, 0 0 20px #DA2E2E, 0 0 30px #DA2E2E;
+  animation: pulse 1s infinite;
+}
+
+/* Adjust positions based on your map image */
+.maharashtra {
+  top: 55%;    /* tweak as needed */
+  left: 40%;   /* tweak as needed */
+}
+
+.madhyapradesh {
+  top: 40%;    /* tweak as needed */
+  left: 50%;   /* tweak as needed */
+}
+
+/* Optional: pulsing effect */
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.7; }
+}
+    </style>
+      <div class="col-md-6 right-content">
+  <div class="map-wrapper">
+    <img src="assets/map.png" alt="India Map" class="network-map">
+    
+    <!-- Location dots -->
+    <div class="location-dot maharashtra"></div>
+    <div class="location-dot madhyapradesh"></div>
+  </div>
+</div>
+</body>
+</html>
