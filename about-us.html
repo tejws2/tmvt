@@ -144,7 +144,7 @@
 .content-wrapper {
   max-width: 400px;
   margin-left: auto;  /* pushes it to the right side */
-  /* margin-right: 80px;  */
+   margin-right: 80px;  
   color: #fff;
 }
 .block-header {
@@ -358,225 +358,160 @@
 
 </style>
 <section class="testimonial-section">
-    <div class="container">
-  <div class="testimonial-content">
-    <!-- Text -->
-    <div class="testimonial-text">
-      <p>
-        “TMVT’s evolution and growth stem from our employees’ dedication, 
-        our strong supply-chain and distributor partnerships, and our 
-        commitment to delivering value through tailored engineering. 
-        Defying odds we manufacture success every day.”
-      </p>
-      <h3>Mr. Ashutosh Maneklal</h3>
-      <span>Chairman & Managing Director</span>
+  <div class="container">
+    <div class="testimonial-content">
+      
+      <!-- Left: Image -->
+      <div class="testimonial-image">
+        <img src="assets/person.png" alt="Chairman" />
+      </div>
+
+      <!-- Right: Text -->
+      <div class="testimonial-text">
+        <p class="testimonial-quote">
+          “TMVT’s evolution and growth stem from our employees’ dedication, our strong supply-chain 
+          and distributor partnerships, and our commitment to delivering value through tailored 
+          engineering. Defying odds we manufacture success every day.”
+        </p>
+        <h3 class="testimonial-name">Mr. Ashutosh Maneklal,</h3>
+        <p class="testimonial-role">Chairman &amp; Managing Director</p>
+      </div>
+    </div>
+
+    <!-- Arrows -->
+    <div class="testimonial-arrows">
+      <button class="arrow-btn btn-animate">
+        <img src="assets/arrow-left.svg" alt="Previous" />
+      </button>
+      <button class="arrow-btn btn-animate">
+        <img src="assets/arrow-right-2.svg" alt="Next" />
+      </button>
     </div>
   </div>
-
-  <!-- Left Image Overlapping -->
-  <div class="testimonial-image">
-    <img src="assets/person.png" alt="Person">
-  </div>
-
-</div>
 </section>
 
-
-<div class="testimonial-arrows">
-  <button class="arrow">
-    <img src="assets/left-arrow.svg" alt="Left Arrow">
-  </button>
-  <button class="arrow">
-    <img src="assets/right-arrow.svg" alt="Right Arrow">
-  </button>
-</div>
-
 <style>
-  
-.testimonial-section {
-  position: relative;
-  background: #DA2E2E;
-  padding: 60px 0 80px; /* extra bottom padding so arrows don't clash */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: visible; /* allow image to break outside */
+ .testimonial-section {
+  background: #DA2E2E; /* red */
+  padding: 40px 20px;
+  margin-bottom: 100px;
 }
 
 .testimonial-content {
-  max-width: 1200px;
-  margin: 0 auto;
   display: flex;
-  justify-content: flex-end; /* push text to the right */
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap; /* prevents overlap on smaller screens */
 }
 
+/* Image */
+.testimonial-image img {
+  width: 100%;
+  max-width: 470px;
+  height: 470px;
+  object-fit: cover;
+  
+}
+
+/* Text styles */
 .testimonial-text {
-  width: 434px;
-  height: 323px;
+  flex: 1;
   color: white;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  margin-right: 200px; /* spacing from right edge */
 }
 
-.testimonial-text p {
-  font-size: 20px;
-  line-height: 1.6;
-  margin-bottom: 15px;
+.testimonial-quote {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.4;
+  margin-bottom: 20px;
 }
 
-.testimonial-text h3 {
-  font-weight: bold;
+.testimonial-name {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
   margin: 0;
 }
 
-.testimonial-text span {
-  font-size: 14px;
-  opacity: 0.9;
+.testimonial-role {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  margin: 5px 0 0;
 }
 
-/* IMAGE HALF INSIDE / HALF OUTSIDE */
-.testimonial-image {
-  position: absolute;
-  left: 0;
-  bottom: -50px; /* pushes image down to overlap into white section */
-}
-
-.testimonial-image img {
-  width: 470px;
-  height: 443px;
-  object-fit: cover;
-  display: block;
-}
-
+/* Arrows */
 .testimonial-arrows {
-  margin-top: 40px;
-  margin-bottom: 40px;
   display: flex;
-  /* gap: 15px; */
-  justify-content: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: 20px;
 }
 
-.arrow {
-  background: white;
+.arrow-btn {
+  width: 40px;
+  height: 40px;
+  background: transparent;
   border: none;
-      padding: 0px 10px 10px 10px;
+  padding: 0;
   cursor: pointer;
-  border-radius: 50%;
-  transition: background 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-.arrow img {
-  width: 34px;  /* adjust size as needed */
-  height: 34px;
+.arrow-btn img {
+  width: 40px;
+  height: 40px;
+  display: block;
+  object-fit: contain;
 }
-
-.arrow:hover {
-  background: #f0f0f0;
-}
-
-
-</style>
-<style>
-  /* Mobile / Tablet */
-@media (max-width: 992px) {
-  .testimonial-content {
-    flex-direction: column !important;
-    
-    justify-content: center !important;
-    margin: 0 auto !important;
-  }
-.testimonial-section {
-    position: relative;
-    background: #DA2E2E;
+/* Tablet & Mobile */
+@media (max-width: 1024px) {
+  .testimonial-section {
+    background: #DA2E2E; /* full red */
     margin-top: 20px;
-    padding: 20px 0 20px;
-    display: flex;
+  }
+
+  .testimonial-content {
     flex-direction: column;
-    align-items: center;
-    overflow: visible;
-}
-
-  .testimonial-text {
-    width: 90% !important;
-    height: auto !important;
-    text-align: center !important;
-    margin-right: 0 !important;
-    margin-bottom: 30px !important;
-  }
-
-  .testimonial-text p {
-    font-size: 18px !important;
-    width: 360px;
-    line-height: 1.5 !important;
-  }
-
-  .testimonial-text h3 {
-    font-size: 20px !important;
-    text-align: left;
-  }
-
-  .testimonial-text span {
-    font-size: 12px !important;
-    text-align: left;
+    text-align: center;
+    gap: 20px;
   }
 
   .testimonial-image {
-    position: relative !important;
-    left: auto !important;
-    bottom: auto !important;
-    margin: 0 auto !important;
+    margin: 0 auto;
+    max-width: 100%;
   }
 
-  .testimonial-image img {
-    width: 250px !important;
-    height: auto !important;
-    margin-bottom: -100px;
+  .testimonial-text {
+    background: transparent;
+    padding: 0;
   }
 
   .testimonial-arrows {
-    margin-top: 100px !important;
-    margin-bottom: 100px !important;
-
-    justify-content: left;
-  }
-
-  .arrow img {
-    width: 28px !important;
-    height: 28px !important;
+    text-align: left;
+    padding-left: 0;
   }
 }
 
-/* Extra small devices */
 @media (max-width: 576px) {
-  .testimonial-text p {
-    font-size: 16px !important;
-        text-align: left;
-  }
-
-  .testimonial-text h3 {
-    font-size: 18px !important;
-    padding-bottom: 10px;
+  .testimonial-quote {
+    font-size: 18px;
     text-align: left;
   }
-
-  .testimonial-text span {
-    font-size: 11px !important;
-    text-align: left;
+  .testimonial-name {
+    font-size: 20px;
+      text-align: left;
   }
-
   .testimonial-image img {
-    width: 350px !important;
-  }
-
-  .arrow img {
-    width: 24px !important;
-    height: 24px !important;
+    width: 100%;
+    max-width: 470px;
+    height: 270px;
+    object-fit: cover;
+}
+  .testimonial-role {
+    font-size: 16px;
+      text-align: left;
   }
 }
 

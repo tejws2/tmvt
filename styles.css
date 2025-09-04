@@ -5958,3 +5958,12 @@ html {
   margin-top: 180px !important;
 }
         }
+        .red-link {
+  color: #DA2E2E;
+  text-decoration: none; /* removes underline */
+  font-weight: 500;      /* makes it stand out */
+}
+
+.red-link:hover {
+  text-decoration: underline; /* underline on hover */
+}
